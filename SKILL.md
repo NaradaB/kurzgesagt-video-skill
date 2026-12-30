@@ -45,3 +45,15 @@ Create 9:16 vertical HD (`1080×1920`, 24 fps) Kurzgesagt-style educational vide
    ```powershell
    python scripts/build_video.py --step audio-swap --dir . --voice en-US-AvaMultilingualNeural
    ```
+
+## TikTok Retention & Description Playbook
+- **Beat the Skip Score (0:00–0:02)**: Start with immediate motion (no slow fade-ins) and one bold 2–4 word visual hook so viewers scrolling **on mute** still stop.
+- **Open Loop**: Tease a payoff early (e.g., *"and taking too much can backfire—here's the exact limit"*) to boost completion rate.
+- **Muted-Viewer Anchors**: Skip wall-to-wall captions, but keep key numbers/takeaways visible as clean padded Kurzgesagt labels (`600 IU`, `4,000 IU MAX`, `DAILY ✓`).
+- **Comment & Follow CTA**: End the script with a specific, low-friction question and a reason to follow (*"What topic should I break down next?"*).
+- **Always Deliver a TikTok Description** alongside the finished `.mp4` using this structure:
+  1. **Line 1 (Hook before `...more`):** 1 punchy curiosity-gap sentence.
+  2. **Quick Value / Bullets:** 2–4 scannable key takeaways (encourages saves).
+  3. **Comment Prompt:** A specific, easy-to-answer question to drive comments.
+  4. **Sources:** Brief citation line (builds trust).
+  5. **Hashtags:** 4–6 relevant, non-spammy tags.
