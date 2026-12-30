@@ -20,6 +20,10 @@ Create 9:16 vertical HD (`1080×1920`, 24 fps) Kurzgesagt-style educational vide
    - Do **not** caption every spoken word. Only show short, high-impact Kurzgesagt floating labels/numbers (2–5 words max).
    - **Text Inside Shapes Rule**: Always leave generous breathing room (**at least 16–20px** of clear inner padding in the `360×640` viewBox) so text **never touches or crowds** a circle, pill, or box border. Inside circles, remember the available width narrows sharply near the top and bottom—place labels *underneath* the circle (or use a wider pill) instead of squeezing long words inside a circle.
 5. **Lock Natural Voice Defaults Upfront**: Default to Kurzgesagt style, **`en-US-AndrewNeural`** (or `en-US-BrianMultilingualNeural` / `en-US-AvaMultilingualNeural` as fallbacks—avoid older robotic voices like `GuyNeural`), and calm low-passed ambient chords at `volume=0.20` with a 2.5s fade-out.
+6. **High-Retention Visual Pacing (No Hanging on One Scene)**:
+   - **Never hang on the same graphic or character pose for multiple sentences.**
+   - Trigger a **new visual beat, scene cut, camera zoom/pan, prop interaction, or character action every 3–5 seconds** (roughly every sentence) so what's on screen constantly evolves to match what the narrator is saying.
+   - Use sub-beats within longer sections (e.g., character reacting → zooming into a diagram → prop animating in → lighting/palette shift) to keep viewers engaged.
 
 ## Workflow
 1. **Research & Plan (1 Turn)**:
