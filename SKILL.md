@@ -1,0 +1,43 @@
+---
+name: kurzgesagt-video-creator
+description: >-
+  Fast, token-efficient creator for 9:16 vertical HD (1080x1920) Kurzgesagt-style
+  animated educational and explainer videos with natural Multilingual Neural
+  voiceover (Edge TTS), calm ambient music, minimal text (no wall-to-wall captions),
+  reusable SVG components, and 4-worker parallel MP4 rendering. Use when the user
+  asks to create an educational short or explainer video.
+---
+
+# Kurzgesagt Video Creator (Optimized)
+
+Create 9:16 vertical HD (`1080×1920`, 24 fps) Kurzgesagt-style educational videos with **minimum token spend** and **fast local rendering**.
+
+## Token & Speed Optimization Rules
+1. **Reuse `templates/kurzgesagt_kit.js`**: Never rewrite cosmic gradients, starfields, Kurzgesagt birds, glowing suns, orbital rings, or easing math from scratch. Import `kurzgesagt_kit.js` and write only a compact scene timeline (`window.setTime(t)`).
+2. **One-Shot Build (`scripts/build_video.py`)**: Run a single command to generate TTS + VTT, synthesize ambient music, render frames across 4 parallel Chrome workers, and encode the MP4.
+3. **Instant Audio Swaps (`--audio-only`)**: When changing voices or music volume, never re-render PNG frames—re-mux with `-c:v copy` in ~1 second.
+4. **Minimal Text & Safe Padding Inside Shapes**:
+   - Do **not** caption every spoken word. Only show short, high-impact Kurzgesagt floating labels/numbers (2–5 words max).
+   - **Text Inside Shapes Rule**: Always leave generous breathing room (**at least 16–20px** of clear inner padding in the `360×640` viewBox) so text **never touches or crowds** a circle, pill, or box border. Inside circles, remember the available width narrows sharply near the top and bottom—place labels *underneath* the circle (or use a wider pill) instead of squeezing long words inside a circle.
+5. **Lock Natural Voice Defaults Upfront**: Default to Kurzgesagt style, **`en-US-AndrewNeural`** (or `en-US-BrianMultilingualNeural` / `en-US-AvaMultilingualNeural` as fallbacks—avoid older robotic voices like `GuyNeural`), and calm low-passed ambient chords at `volume=0.20` with a 2.5s fade-out.
+
+## Workflow
+1. **Research & Plan (1 Turn)**:
+   - Ground facts in reputable sources / peer-reviewed papers. For current events or sensitive topics, attribute viewpoints to named sources early and present all major perspectives neutrally.
+   - Share a concise TL;DR, scene-by-scene visual beats, script (~145–150 wpm), and sources.
+2. **Generate Audio + Timestamps**:
+   - Write `script.txt` and run:
+     ```powershell
+     python scripts/build_video.py --step audio --dir . --voice en-US-BrianMultilingualNeural
+     ```
+   - Read `vo.vtt` to lock exact scene transition timestamps and total duration (`last_ts + 2.0s`).
+3. **Author Compact `stage.html`**:
+   - Include `templates/kurzgesagt_kit.js` and animate expressive Kurzgesagt characters/diagrams for every beat (no static text-box walls, zero overflowing text).
+4. **Render & Encode (1 Command)**:
+   ```powershell
+   python scripts/build_video.py --step render --dir . --duration 120
+   ```
+5. **Swap Voice Without Re-Rendering (Optional)**:
+   ```powershell
+   python scripts/build_video.py --step audio-swap --dir . --voice en-US-AvaMultilingualNeural
+   ```
