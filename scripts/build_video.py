@@ -8,7 +8,20 @@ import wave
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+def _find_chrome():
+    for p in [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ]:
+        if Path(p).exists():
+            return p
+    return None  # Uses Playwright's bundled Chromium automatically
+
+
+CHROME_PATH = _find_chrome()
 EDGE_TTS = shutil.which("edge-tts") or r"C:\Users\narad\AppData\Local\Programs\Python\Python312\Scripts\edge-tts.exe"
 FFMPEG = shutil.which("ffmpeg") or r"C:\Users\narad\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe"
 
@@ -64,7 +77,10 @@ def generate_ambient_music(out_wav: Path, duration: float):
 def _render_chunk(args):
     html_uri, out_dir, fps, start_idx, end_idx = args
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROME_PATH, headless=True)
+        launch_kwargs = {"headless": True}
+        if CHROME_PATH:
+            launch_kwargs["executable_path"] = CHROME_PATH
+        browser = p.chromium.launch(**launch_kwargs)
         page = browser.new_page(viewport={"width": 1080, "height": 1920, "device_scale_factor": 1})
         page.goto(html_uri)
         for i in range(start_idx, end_idx):
