@@ -13,7 +13,7 @@ description: >-
 Create 9:16 vertical HD (`1080×1920`, 24 fps) Kurzgesagt-style educational videos with **minimum token spend** and **fast local rendering**.
 
 ## Token & Speed Optimization Rules
-1. **Reuse `templates/kurzgesagt_kit.js`**: Never rewrite cosmic gradients, starfields, Kurzgesagt birds, glowing suns, orbital rings, or easing math from scratch. Import `kurzgesagt_kit.js` and write only a compact scene timeline (`window.setTime(t)`).
+1. **Reuse `templates/kurzgesagt_kit.js` (When Relevant)**: Never rewrite common easing math, pill badges, or glow boilerplate from scratch. Import `kurzgesagt_kit.js` as a shortcut, and **always choose characters, props, and visual metaphors directly relevant to the script's topic** (e.g., humans, doctors, diplomats, globes, organs, ships, or birds—never force birds when another subject fits better).
 2. **One-Shot Build (`scripts/build_video.py`)**: Run a single command to generate TTS + VTT, synthesize ambient music, render frames across 4 parallel Chrome workers, and encode the MP4.
 3. **Instant Audio Swaps (`--audio-only`)**: When changing voices or music volume, never re-render PNG frames—re-mux with `-c:v copy` in ~1 second.
 4. **Minimal Text & Safe Padding Inside Shapes**:
